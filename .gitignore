@@ -1,0 +1,5 @@
+node_modules/*
+.local/*
+.DS_Store
+backend/wp/wp-content/plugins/akismet/*
+backend/wp/wp-content/themes/*

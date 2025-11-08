@@ -1,0 +1,59 @@
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  GREETING: Hello, World!
+
+tasks:
+  local:init:
+    cmds:
+      - docker compose up -d
+  local:rebuild:
+    cmds:
+      - docker compose down -v
+      - docker compose up -d --build
+      - sleep 5
+      - task: local:wp:init
+      - task: local:logs
+  local:logs:
+    cmds:
+      - docker compose logs wordpress
+      - docker compose logs db
+  local:wp:init:
+    cmds:
+      - task: local:wp:init-site
+      - sleep 5
+      - task: local:wp:enable-rewrite
+      - task: local:wp:enable-plugin
+  local:wp:init-site:
+    cmds:
+      - |
+        docker compose exec wordpress wp core install \
+          --url="http://localhost:8080" \
+          --title="Contactica WP Challenge" \
+          --admin_user=admin \
+          --admin_password=admin123 \
+          --admin_email=admin@example.com \
+          --allow-root
+  local:wp:enable-plugin:
+    cmds:
+      - docker compose exec --user www-data wordpress wp plugin activate users-api
+  local:wp:disable-plugin:
+    cmds:
+      - docker compose exec --user www-data wordpress wp plugin deactivate users-api
+  local:wp:plugin-list:
+    cmds:
+      - docker compose exec --user www-data wordpress wp plugin list
+  local:wp:enable-rewrite:
+    cmds:
+      - docker compose exec --user www-data wordpress wp rewrite structure '/%postname%/' --hard
+  local:wp:seed-users:
+    cmds:
+      - docker compose exec --user www-data wordpress php /var/www/html/wp-content/plugins/users-api/_bulk_create_users.php
+  local:wp:add-1-million-users:
+    cmds:
+      - docker compose exec --user www-data wordpress php /var/www/html/wp-content/plugins/users-api/_bulk_create_users.php
+  local:killem-all:
+    cmds:
+      - docker compose down --volumes --rmi all
