@@ -1,0 +1,14 @@
+
+
+
+# https://taskfile.dev
+
+version: "3"
+
+tasks:
+  setup:
+    cmds:
+      - npm install
+  local:run:
+    cmds:
+      - npm run dev

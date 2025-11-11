@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "local:api:test": "npx playwright test --config ./playwright.config.ie.ts testing/tests/wp.it.users.spec.ts"
+    "local:api:test": "npx playwright test --config ./playwright.config.ie.ts testing/tests/wp.it.users.spec.ts", 
+    "local:ui:dashboard": "npx playwright test testing/tests/dashboard.ui.spec.ts"
   },
   "keywords": [],
   "author": "",

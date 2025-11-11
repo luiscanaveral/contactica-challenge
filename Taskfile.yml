@@ -5,6 +5,14 @@ version: "3"
 vars:
   GREETING: Hello, World!
 
+includes:
+  frontend:
+    dir: frontend
+    taskfile: frontend
+  test:
+    dir: testing
+    taskfile: testing
+
 tasks:
   local:init:
     cmds:
@@ -57,3 +65,15 @@ tasks:
   local:killem-all:
     cmds:
       - docker compose down --volumes --rmi all
+  local:n8n:wh_salesforce:
+    cmds:
+      - |
+        curl -X POST http://localhost:5678/webhook/salesforce \
+        -H "Content-Type: application/json" \
+        -d '{"email":"admin2@example.com","first_name":"Luis","last_name":"Canaveral"}'
+  local:n8n:wh_salesforce:email_not_found:
+    cmds:
+      - |
+        curl -X POST http://localhost:5678/webhook/salesforce \
+        -H "Content-Type: application/json" \
+        -d '{"email":"nolose@example.com","first_name":"Luis","last_name":"Canaveral"}'

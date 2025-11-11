@@ -20,6 +20,7 @@ services:
   db:
     image: mysql:8.0
     restart: always
+    container_name: mysql_local
     ports:
       - 3306:3306
     environment:
@@ -29,3 +30,23 @@ services:
       MYSQL_RANDOM_ROOT_PASSWORD: "1"
     volumes:
       - ./.local/mysql:/var/lib/mysql
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=admin123
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - TZ=America/Bogota
+      - EXECUTIONS_PROCESS=main
+      # Opcional: URL pública si vas a recibir webhooks desde fuera
+      # - WEBHOOK_URL=https://tudominio.com/
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+    restart: unless-stopped

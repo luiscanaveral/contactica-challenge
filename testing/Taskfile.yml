@@ -1,0 +1,17 @@
+
+
+
+# https://taskfile.dev
+
+version: "3"
+
+tasks:
+  setup:
+    cmds:
+      - npm install
+  local:integration-test:
+    cmds:
+      - npm run local:api:test
+  local:ui:
+    cmds:
+      - npm run local:ui:dashboard
